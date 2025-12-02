@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>الصفحة الرئيسية</title>
+<style>
+body{font-family:"Tajawal",sans-serif;background:#f0f2f5;margin:0;padding:20px;direction:rtl;}
+h2{text-align:center;color:#333;}
+ul{list-style:none;padding:0;}
+li{background:#fff;padding:15px;margin-bottom:10px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+a{color:#4a90e2;text-decoration:none;font-weight:bold;}
+</style>
+</head>
+<body>
+<h2>الإعلانات</h2>
+<a href="{{ url_for('add_listing') }}">➕ أضف إعلان جديد</a>
+<ul>
+{% for id, listing in listings.items() %}
+  <li><a href="{{ url_for('view_listing', listing_id=id) }}">{{ listing.title }}</a></li>
+{% else %}
+  <li>لا توجد إعلانات حتى الآن.</li>
+{% endfor %}
+</ul>
+</body>
+</html>

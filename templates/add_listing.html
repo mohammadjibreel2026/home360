@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>إضافة إعلان</title>
+  <style>
+    *{box-sizing:border-box;font-family:"Tajawal",sans-serif;}
+    body{background:#f0f2f5;margin:0;padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh;}
+    .form-container{background:#fff;padding:30px 40px;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,0.1);width:400px;max-width:90%;direction:rtl;}
+    h2{text-align:center;color:#333;margin-bottom:20px;}
+    label{display:block;margin-bottom:5px;font-weight:bold;color:#555;}
+    input[type="text"], select, input[type="file"]{width:100%;padding:10px;margin-bottom:20px;border:1px solid #ccc;border-radius:8px;font-size:14px;}
+    input[type="text"]:focus, select:focus, input[type="file"]:focus{border-color:#4a90e2;outline:none;}
+    button{width:100%;padding:12px;background:#4a90e2;color:#fff;border:none;border-radius:10px;font-size:16px;cursor:pointer;}
+    button:hover{background:#357ab8;}
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>📝 أضف إعلانك</h2>
+    <form method="POST" enctype="multipart/form-data">
+      <label>العنوان:</label>
+      <input type="text" name="title" required>
+      <label>الموقع:</label>
+      <input type="text" name="location" required>
+      <label>رقم الهاتف:</label>
+      <input type="text" name="phone" required>
+      <label>اختر طريقة الصورة:</label>
+      <select name="upload_choice" required>
+        <option value="upload">أرفع صورة بانورامية (360°)</option>
+        <option value="request">أريد منكم التصوير</option>
+      </select>
+      <label>اختر الصورة:</label>
+      <input type="file" name="image" accept="image/*">
+      <button type="submit">نشر الإعلان</button>
+    </form>
+  </div>
+</body>
+</html>

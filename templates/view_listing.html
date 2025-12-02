@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ listing.title }}</title>
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"/>
+  <style>
+    * { box-sizing: border-box; font-family: "Tajawal", sans-serif; }
+    body { margin:0; padding:20px; background:#f0f2f5; direction:rtl; display:flex; flex-direction:column; align-items:center; }
+    h2 { text-align:center; color:#333; margin-bottom:10px; }
+    p { text-align:center; color:#555; font-size:16px; margin-bottom:20px; }
+    img.qr { display:block; margin:0 auto 20px; width:120px; border-radius:10px; border:1px solid #ccc; padding:5px; background:#fff; }
+    #panorama { width:100%; max-width:900px; height:500px; border-radius:15px; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.1); margin-bottom:30px; background:#000; }
+    .no-image { width:100%; max-width:900px; height:500px; display:flex; align-items:center; justify-content:center; border-radius:15px; background:#ccc; color:#555; font-size:18px; font-weight:bold; margin-bottom:30px; }
+    @media (max-width:600px){ #panorama, .no-image { height:300px; } }
+  </style>
+</head>
+<body>
+  <h2>{{ listing.title }}</h2>
+  <p>📍 {{ listing.location }} | 📞 {{ listing.phone }}</p>
+  <img class="qr" src="/static/{{ listing.qr }}" alt="QR Code">
+
+  {% if listing.image %}
+    {% set panorama_url = url_for('static', filename=listing.image) %}
+    <div id="panorama"></div>
+    <script>
+      pannellum.viewer('panorama', {
+        "type": "equirectangular",
+        "panorama": "{{ panorama_url }}",
+        "autoLoad": true,
+        "showFullscreenCtrl": true
+      });
+    </script>
+  {% else %}
+    <div class="no-image">لا توجد صورة بانورامية مرفوعة</div>
+  {% endif %}
+</body>
+</html>
